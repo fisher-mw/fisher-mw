@@ -1,118 +1,78 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Fisher Munson-Warnken</title>
   <meta name="description" content="Fisher Munson-Warnken works on digital identity in fraud and cybersecurity: how AI agents are identified, and how agentic commerce can scale.">
-
-  <!-- Set the theme before first paint so the page never flashes the wrong one. -->
-  <script>
-    try {
-      document.documentElement.dataset.theme = localStorage.getItem('theme')
-        || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    } catch { /* storage blocked: keep the light default */ }
-  </script>
+  <meta name="theme-color" content="#0A2552">
 
   <link rel="icon" type="image/png" sizes="96x96" href="/assets/website/favicon-96x96.png">
   <link rel="apple-touch-icon" href="/assets/website/favicon-96x96.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
 
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/base.css">
-  <link rel="stylesheet" href="/css/card.css">
-  <script type="module" src="/js/main.js"></script>
 </head>
 <body>
-  <div class="page" id="top">
-    <header class="masthead">
-      <h1><a class="masthead__name" href="#top">Fisher Munson-Warnken</a></h1>
-      <nav class="masthead__nav" aria-label="Sections">
-        <a href="#work">Work</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
-        <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
-          <img class="theme-toggle__to-dark" src="/assets/website/night-mode.png" alt="" width="20" height="20">
-          <picture class="theme-toggle__to-light">
-            <source srcset="/assets/website/UI_Elements_101-128.webp" type="image/webp">
-            <img src="/assets/website/light-mode.png" alt="" width="20" height="20">
-          </picture>
-        </button>
-      </nav>
-    </header>
+  <!-- shortcut: header/nav/footer are copied into each page; the Notes PR's build step turns them into one shared layout. -->
+  <div class="layout">
+    <a class="site-name" href="/" aria-current="page">Fisher Munson-Warnken</a>
 
-    <main>
-      <section class="card" aria-labelledby="card-title">
-        <h2 class="card__title" id="card-title">Identification</h2>
-        <div class="card__photo"><img src="/assets/personal/portrait-sketch.jpeg" width="1575" height="1211"
-             alt="Pencil sketch of Fisher wearing a shark hood"></div>
-        <dl class="card__fields">
-          <dt>Name</dt>
-          <dd><span class="visually-hidden">Fisher Munson-Warnken</span><span data-type aria-hidden="true">Fisher Munson-Warnken</span></dd>
-          <dt>Occupation</dt>
-          <dd>Software engineer, GeoComply</dd>
+    <nav class="site-nav" aria-label="Site">
+      <ul class="pages">
+        <li><a href="/work">Work</a></li>
+      </ul>
+      <ul class="links">
+        <li><a href="https://github.com/fisher-mw" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/fishermw" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="mailto:fishermunsonwarnken@gmail.com">Email</a></li>
+        <li><a href="/assets/personal/resume.pdf" target="_blank" rel="noopener noreferrer">Résumé</a></li>
+      </ul>
+    </nav>
+
+    <main class="content">
+      <h1 class="visually-hidden">Fisher Munson-Warnken</h1>
+
+      <p>I work on identity: how a system knows who, or what, it is dealing with.</p>
+      <p>
+        Right now that means <em>AI agents</em>. When software acts for a person, fraud and security teams
+        need a way to tell a sanctioned agent from an impersonator.<sup><a id="fnref1" href="#fn1" aria-label="Note 1">1</a></sup>
+        I'm also interested in <em>agentic commerce</em>, and in what it would take for people to trust agents
+        to buy things for them at scale.<sup><a id="fnref2" href="#fn2" aria-label="Note 2">2</a></sup>
+      </p>
+      <p>Away from the keyboard I read, listen to albums front to back, and write short notes about both.</p>
+
+      <section class="block" aria-label="Facts">
+        <dl class="facts">
           <dt>Currently</dt>
-          <dd>Vancouver, BC</dd>
+          <dd>Software engineer at GeoComply, Vancouver</dd>
+          <dt>Studying</dt>
+          <dd>Computer science and statistics, UBC</dd>
           <dt>Interests</dt>
-          <dd>Agent identity, agentic commerce</dd>
+          <dd>Agent identity<br>Fraud and security<br>Agentic commerce</dd>
         </dl>
       </section>
 
-      <p class="bio">
-        I work on identity: how a system knows who, or what, it is dealing with. Right now that means
-        <em>AI agents</em>. When software acts for a person, fraud and security teams need a way to tell a
-        sanctioned agent from an impersonator.<sup><a id="fnref1" href="#fn1" aria-label="Note 1">1</a></sup>
-        I'm also interested in <em>agentic commerce</em>, and in what it would take for people to trust
-        agents to buy things for them at scale.<sup><a id="fnref2" href="#fn2" aria-label="Note 2">2</a></sup>
-        I study computer science and statistics at UBC.
-      </p>
-
-      <section class="row" id="work" aria-labelledby="work-label">
-        <h2 class="row__label" id="work-label">Work</h2>
-        <div class="row__body"></div>
+      <section class="block" aria-label="Notes">
+        <ol class="footnotes">
+          <li id="fn1">At GeoComply I built the GitOps pipeline that ships configuration for its geolocation
+            and anti-fraud SDK to 3,100 operators. <a href="#fnref1" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+          <li id="fn2">My explainable credit-risk model, eXAI, came from the same question: why should anyone
+            trust an automated decision? <a href="#fnref2" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+        </ol>
       </section>
 
-      <section class="row" id="projects" aria-labelledby="projects-label">
-        <h2 class="row__label" id="projects-label">Projects</h2>
-        <div class="row__body"></div>
+      <section class="block" aria-label="Portrait">
+        <img class="frame portrait" src="/assets/personal/portrait-sketch.jpeg" width="1575" height="1211"
+             alt="Pencil sketch of Fisher wearing a shark hood">
       </section>
 
-      <section class="row" id="courses" aria-labelledby="courses-label">
-        <h2 class="row__label" id="courses-label">Courses</h2>
-        <div class="row__body"></div>
-      </section>
-
-      <section class="row" id="notes" aria-labelledby="notes-label">
-        <h2 class="row__label" id="notes-label">Notes</h2>
-        <div class="row__body">
-          <ol class="notes">
-            <li id="fn1">At GeoComply I built the GitOps pipeline that ships configuration for its geolocation
-              and anti-fraud SDK to 3,100 operators. <a href="#fnref1" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
-            <li id="fn2">My explainable credit-risk model (eXAI) came from the same question: why should anyone
-              trust an automated decision? <a href="#fnref2" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
-          </ol>
-        </div>
-      </section>
-
-      <section class="row" id="contact" aria-labelledby="contact-label">
-        <h2 class="row__label" id="contact-label">Contact</h2>
-        <div class="row__body">
-          <p><a href="mailto:fishermunsonwarnken@gmail.com">fishermunsonwarnken@gmail.com</a></p>
-        </div>
-      </section>
+      <footer class="colophon mono">&copy; 2026 Fisher Munson-Warnken</footer>
     </main>
-
-    <footer class="colophon">
-      <p>&copy; 2026 Fisher Munson-Warnken</p>
-      <ul>
-        <li><a href="https://github.com/fisher-mw" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-        <li><a href="https://www.linkedin.com/in/fishermw" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-        <li><a href="/assets/personal/resume.pdf" target="_blank" rel="noopener noreferrer">Résumé</a></li>
-      </ul>
-    </footer>
   </div>
 </body>
 </html>

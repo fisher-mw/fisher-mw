@@ -1,0 +1,58 @@
+/* Work page: projects with media, roles, courses. */
+.project + .project {
+  margin-top: var(--space-4);
+}
+
+.project__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 var(--space-2);
+  margin-bottom: var(--space-1);
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.project figure {
+  margin: var(--space-2) 0 0;
+}
+
+.project figure img {
+  width: 100%;
+}
+
+.project__link {
+  display: inline-block;
+  margin-top: var(--space-2);
+}
+
+.ledger li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0 var(--space-2);
+}
+
+.ledger li + li {
+  margin-top: var(--space-1);
+}
+
+.aside ul {
+  display: grid;
+  gap: .25rem;
+}
+
+.aside a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.aside a:hover {
+  color: var(--text);
+}
+
+.downloads {
+  margin-top: var(--space-3);
+}
