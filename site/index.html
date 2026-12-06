@@ -2,7 +2,10 @@
 layout: base.njk
 sketch: true
 script: true
-styles: [form.css]
+styles: [form.css, recent.css]
+shelves:
+  - { key: books, label: Reading }
+  - { key: albums, label: Listening }
 ---
 <h1 class="visually-hidden">Fisher Munson-Warnken</h1>
 
@@ -25,6 +28,34 @@ styles: [form.css]
     <dd>Agent identity<br>Fraud and security<br>Agentic commerce</dd>
   </dl>
 </section>
+
+{#- Hand-picked in site/_data/recent.json; the section hides itself while both lists are empty. #}
+{%- if recent.books.length or recent.albums.length %}
+<section class="block" aria-labelledby="recent-label">
+  <h2 class="visually-hidden" id="recent-label">Recently</h2>
+  {%- for shelf in shelves %}
+  {%- set items = recent[shelf.key] %}
+  {%- if items.length %}
+  <div class="shelf shelf--{{ shelf.key }}">
+    <h3 class="label">{{ shelf.label }}</h3>
+    <ul class="shelf__items">
+      {%- for item in items %}
+      {%- set href = item.note or item.link %}
+      <li class="shelf__item">
+        {%- if href %}<a href="{{ href }}"{% if not item.note %} target="_blank" rel="noopener noreferrer"{% endif %}>{% endif %}
+        {%- if item.cover %}<img class="shelf__cover frame" src="{{ item.cover }}" alt="" loading="lazy">{% else %}<span class="shelf__cover frame" aria-hidden="true"></span>{% endif %}
+        <span class="shelf__title">{{ item.title }}</span>
+        <span class="shelf__by meta">{{ item.by }}</span>
+        {%- if item.note %}<span class="shelf__by meta">My note</span>{% endif %}
+        {%- if href %}</a>{% endif %}
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+  {%- endif %}
+  {%- endfor %}
+</section>
+{%- endif %}
 
 <section class="block" aria-label="Notes">
   <ol class="footnotes">

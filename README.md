@@ -15,3 +15,22 @@ The site lives in `site/`. [Eleventy](https://www.11ty.dev/) builds it into `_si
 2. Fill in the top section (`title`, `subject`, `media`, `date`, `summary`) and write the note below it in Markdown.
 3. Pictures go in `site/assets/notes/`, written as `![description](/assets/notes/file.jpg)`.
 4. Commit and push (or add the file on GitHub). Netlify publishes it, and `/notes` lists newest first.
+
+### Recent reads and albums
+Home shows a "Recently" shelf from `site/_data/recent.json`. It stays hidden while both lists are empty.
+
+```json
+{
+  "books": [
+    { "title": "Book title", "by": "Author", "cover": "/assets/recent/book.jpg", "note": "/notes/book/" }
+  ],
+  "albums": [
+    { "title": "Album title", "by": "Artist", "cover": "/assets/recent/album.jpg", "link": "https://..." }
+  ]
+}
+```
+
+- `cover`: put the image in `site/assets/recent/` (or use a full image URL). Books show at 2:3, albums square.
+- `note` (optional): your post about it; the cover links there and shows "My note".
+- `link` (optional): an outside page instead, such as the album on a streaming service. Opens in a new tab.
+- Order in the file is the order on the page, so put the newest first.
