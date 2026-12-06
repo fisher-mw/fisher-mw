@@ -23,12 +23,13 @@
 
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/card.css">
   <script type="module" src="/js/main.js"></script>
 </head>
 <body>
   <div class="page" id="top">
     <header class="masthead">
-      <a class="masthead__name" href="#top">Fisher Munson-Warnken</a>
+      <h1><a class="masthead__name" href="#top">Fisher Munson-Warnken</a></h1>
       <nav class="masthead__nav" aria-label="Sections">
         <a href="#work">Work</a>
         <a href="#projects">Projects</a>
@@ -44,6 +45,31 @@
     </header>
 
     <main>
+      <section class="card" aria-labelledby="card-title">
+        <h2 class="card__title" id="card-title">Identification</h2>
+        <div class="card__photo"><img src="/assets/personal/portrait-sketch.jpeg" width="1575" height="1211"
+             alt="Pencil sketch of Fisher wearing a shark hood"></div>
+        <dl class="card__fields">
+          <dt>Name</dt>
+          <dd><span class="visually-hidden">Fisher Munson-Warnken</span><span data-type aria-hidden="true">Fisher Munson-Warnken</span></dd>
+          <dt>Occupation</dt>
+          <dd>Software engineer, GeoComply</dd>
+          <dt>Currently</dt>
+          <dd>Vancouver, BC</dd>
+          <dt>Interests</dt>
+          <dd>Agent identity, agentic commerce</dd>
+        </dl>
+      </section>
+
+      <p class="bio">
+        I work on identity: how a system knows who, or what, it is dealing with. Right now that means
+        <em>AI agents</em>. When software acts for a person, fraud and security teams need a way to tell a
+        sanctioned agent from an impersonator.<sup><a id="fnref1" href="#fn1" aria-label="Note 1">1</a></sup>
+        I'm also interested in <em>agentic commerce</em>, and in what it would take for people to trust
+        agents to buy things for them at scale.<sup><a id="fnref2" href="#fn2" aria-label="Note 2">2</a></sup>
+        I study computer science and statistics at UBC.
+      </p>
+
       <section class="row" id="work" aria-labelledby="work-label">
         <h2 class="row__label" id="work-label">Work</h2>
         <div class="row__body"></div>
@@ -61,7 +87,14 @@
 
       <section class="row" id="notes" aria-labelledby="notes-label">
         <h2 class="row__label" id="notes-label">Notes</h2>
-        <div class="row__body"></div>
+        <div class="row__body">
+          <ol class="notes">
+            <li id="fn1">At GeoComply I built the GitOps pipeline that ships configuration for its geolocation
+              and anti-fraud SDK to 3,100 operators. <a href="#fnref1" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+            <li id="fn2">My explainable credit-risk model (eXAI) came from the same question: why should anyone
+              trust an automated decision? <a href="#fnref2" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+          </ol>
+        </div>
       </section>
 
       <section class="row" id="contact" aria-labelledby="contact-label">
