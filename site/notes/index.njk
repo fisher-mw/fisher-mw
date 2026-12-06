@@ -1,0 +1,29 @@
+---
+layout: base.njk
+title: Notes
+description: Short notes by Fisher Munson-Warnken on books and albums.
+styles: [notes.css]
+tags: []
+permalink: /notes/
+eleventyExcludeFromCollections: true
+---
+<h1 class="visually-hidden">Notes</h1>
+{%- set posts = collections.notes | reverse %}
+{%- if posts.length %}
+<ol class="note-list">
+  {%- for post in posts %}
+  <li class="note-list__item">
+    <a class="note-list__title" href="{{ post.url }}">{{ post.data.title }}</a>
+    <p class="note-list__meta meta">
+      <span>{{ post.data.subject }}</span>
+      <time datetime="{{ post.date | isoDate }}">{{ post.date | readableDate }}</time>
+    </p>
+    {%- if post.data.summary %}
+    <p class="note-list__summary">{{ post.data.summary }}</p>
+    {%- endif %}
+  </li>
+  {%- endfor %}
+</ol>
+{%- else %}
+<p>Notes on the books and albums I'm spending time with. The first one is on its way.</p>
+{%- endif %}

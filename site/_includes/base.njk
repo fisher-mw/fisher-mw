@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if title %}{{ title }} · {% endif %}Fisher Munson-Warnken</title>
+  <meta name="description" content="{{ description or 'Fisher Munson-Warnken works on digital identity in fraud and cybersecurity: how AI agents are identified, and how agentic commerce can scale.' }}">
+  <meta name="theme-color" content="#0A2552">
+
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/website/favicon-shark-96.png">
+  <link rel="apple-touch-icon" href="/assets/website/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  {%- for sheet in styles %}
+  <link rel="stylesheet" href="/css/{{ sheet }}">
+  {%- endfor %}
+  {%- if script %}
+  <script type="module" src="/js/main.js"></script>
+  {%- endif %}
+</head>
+<body>
+  {%- if sketch %}
+  <img class="sketch" src="/assets/personal/portrait-sketch-white.png" width="1107" height="1124" alt="" aria-hidden="true" fetchpriority="high">
+  {%- endif %}
+  <div class="layout">
+    <a class="site-name" href="/"{% if page.url == "/" %} aria-current="page"{% endif %}>Fisher Munson-Warnken</a>
+
+    <nav class="site-nav" aria-label="Site">
+      <ul class="pages">
+        {%- for item in nav %}
+        <li><a href="{{ item.url }}"{% if page.url.startsWith(item.url) %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+        {%- endfor %}
+      </ul>
+      <ul class="links">
+        <li><a href="https://github.com/fisher-mw" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/fishermw" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="mailto:fishermunsonwarnken@gmail.com">Email</a></li>
+        <li><a href="/assets/personal/resume.pdf" target="_blank" rel="noopener noreferrer">Résumé</a></li>
+      </ul>
+    </nav>
+    {%- if aside %}
+
+    <aside class="aside mono" aria-label="On this page">
+      <ul>
+        {%- for item in aside %}
+        <li><a href="#{{ item.id }}">{{ item.label }}</a></li>
+        {%- endfor %}
+      </ul>
+    </aside>
+    {%- endif %}
+
+    <main class="content">
+      {{ content | safe }}
+      <footer class="colophon mono">&copy; 2026 Fisher Munson-Warnken</footer>
+    </main>
+  </div>
+</body>
+</html>

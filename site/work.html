@@ -1,169 +1,127 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Work · Fisher Munson-Warnken</title>
-  <meta name="description" content="Projects, roles and courses by Fisher Munson-Warnken.">
-  <meta name="theme-color" content="#0A2552">
+---
+layout: base.njk
+title: Work
+description: Projects, roles and courses by Fisher Munson-Warnken.
+styles: [lists.css]
+aside:
+  - { id: release, label: Release }
+  - { id: exai, label: eXAI }
+  - { id: crash-tested, label: Crash Tested }
+  - { id: minecraft, label: Minecraft model }
+  - { id: cribs, label: Cribs }
+  - { id: anderson-darling, label: Anderson-Darling }
+  - { id: roles, label: Roles }
+  - { id: courses, label: Courses }
+---
+<h1 class="visually-hidden">Work</h1>
 
-  <link rel="icon" type="image/png" sizes="96x96" href="/assets/website/favicon-shark-96.png">
-  <link rel="apple-touch-icon" href="/assets/website/apple-touch-icon.png">
+<article class="project" id="release">
+  <h2 class="project__head">Release <span class="meta">2026</span></h2>
+  <p>A social app that uses encouragement from friends to cut screen time. More than 50 students used it
+    daily, saving over 750 hours between them.</p>
+  <figure class="frame"><img src="/assets/projects/Cover.svg" width="1440" height="810" loading="lazy"
+    alt="Release cover: the app's profile screen on a phone, under the line 'The social network for logging off'"></figure>
+  <a class="project__link mono" href="https://testflight.apple.com/join/9gccQrFr" target="_blank" rel="noopener noreferrer">TestFlight beta</a>
+</article>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+<article class="project" id="exai">
+  <h2 class="project__head">eXAI: credit card default classifier <span class="meta">2026</span></h2>
+  <p>Predicts whether a client will miss their next credit card payment, and uses SHAP to explain which
+    factors drove each prediction.</p>
+  <figure class="frame"><img src="/assets/projects/default_classifier.png" width="420" height="200" loading="lazy"
+    alt="The word 'Defaulted' stamped at an angle in red"></figure>
+  <a class="project__link mono" href="https://github.com/fisher-mw/CPSC-330-Project" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
+</article>
 
-  <link rel="stylesheet" href="/css/tokens.css">
-  <link rel="stylesheet" href="/css/base.css">
-  <link rel="stylesheet" href="/css/lists.css">
-</head>
-<body>
-  <!-- shortcut: header/nav/footer are copied into each page; the Notes PR's build step turns them into one shared layout. -->
-  <div class="layout">
-    <a class="site-name" href="/">Fisher Munson-Warnken</a>
+<article class="project" id="crash-tested">
+  <h2 class="project__head">Crash Tested <span class="meta">2025</span></h2>
+  <p>A random forest model that predicts which Metro Vancouver businesses survive recessions, trained on
+    20 years of business licence data. Second place at UBC's Data Quest hackathon.</p>
+  <figure class="frame"><img src="/assets/projects/crash-tested.svg" width="1440" height="810" loading="lazy"
+    alt="Crash Tested title slide: 'The businesses built to outlast recessions'"></figure>
+  <figure class="frame">
+    <picture>
+      <source srcset="/assets/projects/pe75somghtdbqijbjvyy.avif" type="image/avif">
+      <img src="/assets/projects/business_vulnerability.png" width="3567" height="2366" loading="lazy"
+        alt="Bar chart of survival rate during crises by business type: janitorial services and trades near 0.75 in green, vending machines lowest at 0.05 in red">
+    </picture>
+  </figure>
+  <a class="project__link mono" href="https://github.com/fisher-mw/dsci-hackathon-2025/tree/main" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
+</article>
 
-    <nav class="site-nav" aria-label="Site">
-      <ul class="pages">
-        <li><a href="/work" aria-current="page">Work</a></li>
-      </ul>
-      <ul class="links">
-        <li><a href="https://github.com/fisher-mw" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-        <li><a href="https://www.linkedin.com/in/fishermw" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-        <li><a href="mailto:fishermunsonwarnken@gmail.com">Email</a></li>
-        <li><a href="/assets/personal/resume.pdf" target="_blank" rel="noopener noreferrer">Résumé</a></li>
-      </ul>
-    </nav>
+<article class="project" id="minecraft">
+  <h2 class="project__head">Minecraft newsletter model <span class="meta">2025</span></h2>
+  <p>A kNN model that predicts which players on UBC's Minecraft server will subscribe to its newsletter,
+    using play data from the server's API.</p>
+  <figure class="frame"><img src="/assets/projects/minecraft.svg" width="1440" height="810" loading="lazy"
+    alt="Title card 'UBC Minecraft Newsletter Inference Model' over a Minecraft sunset"></figure>
+  <figure class="frame">
+    <picture>
+      <source srcset="/assets/projects/rzuqr92potztwat8tioz.avif" type="image/avif">
+      <source srcset="/assets/projects/choose_k_img.svg" type="image/svg+xml">
+      <img src="/assets/projects/rzuqr92potztwat8tioz.jpg" width="504" height="504" loading="lazy"
+        alt="Line charts of accuracy against number of neighbours k, for pro players and new players">
+    </picture>
+  </figure>
+  <a class="project__link mono" href="https://github.com/fisher-mw/Minecraft-Newsletter-Analytics/tree/main" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
+</article>
 
-    <aside class="aside mono" aria-label="On this page">
-      <ul>
-        <li><a href="#release">Release</a></li>
-        <li><a href="#exai">eXAI</a></li>
-        <li><a href="#crash-tested">Crash Tested</a></li>
-        <li><a href="#minecraft">Minecraft model</a></li>
-        <li><a href="#cribs">Cribs</a></li>
-        <li><a href="#anderson-darling">Anderson-Darling</a></li>
-        <li><a href="#roles">Roles</a></li>
-        <li><a href="#courses">Courses</a></li>
-      </ul>
-    </aside>
+<article class="project" id="cribs">
+  <h2 class="project__head">Cribs <span class="meta">2024</span></h2>
+  <p>A swipe-to-match app connecting landlords and tenants for short-term rentals, built in 12 hours. Won
+    Most Likely to Be a Startup at HackCamp 2024.</p>
+  <figure class="frame">
+    <picture>
+      <source srcset="/assets/projects/hnkmo1v014uclowljys2.avif" type="image/avif">
+      <img src="/assets/projects/UX_UI_Main.png" width="5006" height="2410" loading="lazy"
+        alt="Cribs mobile screens: sign-in, rental listings with prices, and a match screen">
+    </picture>
+  </figure>
+  <a class="project__link mono" href="https://devpost.com/software/cribs" target="_blank" rel="noopener noreferrer">Devpost page</a>
+</article>
 
-    <main class="content">
-      <h1 class="visually-hidden">Work</h1>
+<article class="project" id="anderson-darling">
+  <h2 class="project__head">Anderson-Darling normality analysis <span class="meta">2024</span></h2>
+  <p>A Java desktop app that loads CSV data and tests whether it is normally distributed with the
+    Anderson-Darling test, with saved sessions and unit tests.</p>
+  <figure class="frame"><img src="/assets/projects/AndersonDarling.webp" width="672" height="504" loading="lazy"
+    alt="3D surface plot of a bivariate normal distribution, coloured from blue to yellow"></figure>
+  <figure class="frame">
+    <picture>
+      <source srcset="/assets/projects/jns2wuqc0pmmassmgtef.avif" type="image/avif">
+      <img src="/assets/projects/normality.png" width="726" height="481" loading="lazy"
+        alt="The app's home screen: 'Welcome to Normality Tester' with buttons to load and clear data">
+    </picture>
+  </figure>
+  <a class="project__link mono" href="https://github.com/fisher-mw/Statistical-Inference-CPSC210/tree/main" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
+</article>
 
-      <article class="project" id="release">
-        <h2 class="project__head">Release <span class="meta">2026</span></h2>
-        <p>A social app that uses encouragement from friends to cut screen time. More than 50 students used it
-          daily, saving over 750 hours between them.</p>
-        <figure class="frame"><img src="/assets/projects/Cover.svg" width="1440" height="810" loading="lazy"
-          alt="Release cover: the app's profile screen on a phone, under the line 'The social network for logging off'"></figure>
-        <a class="project__link mono" href="https://testflight.apple.com/join/9gccQrFr" target="_blank" rel="noopener noreferrer">TestFlight beta</a>
-      </article>
+<p class="downloads mono"><a href="/assets/projects/archive.zip" download>Download project figures (zip)</a></p>
 
-      <article class="project" id="exai">
-        <h2 class="project__head">eXAI: credit card default classifier <span class="meta">2026</span></h2>
-        <p>Predicts whether a client will miss their next credit card payment, and uses SHAP to explain which
-          factors drove each prediction.</p>
-        <figure class="frame"><img src="/assets/projects/default_classifier.png" width="420" height="200" loading="lazy"
-          alt="The word 'Defaulted' stamped at an angle in red"></figure>
-        <a class="project__link mono" href="https://github.com/fisher-mw/CPSC-330-Project" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
-      </article>
+<section class="block" id="roles" aria-labelledby="roles-label">
+  <h2 class="label" id="roles-label">Roles</h2>
+  <ol class="ledger">
+    <li><span>Software engineer, GeoComply</span><span class="meta">Sept 2026 – Jan 2027</span></li>
+    <li><span>Development coordinator, UBC ThunderBikes</span><span class="meta">Sept 2026 – present</span></li>
+    <li><span>Data consultant, Across Indonesian Seas</span><span class="meta">June – Sept 2026</span></li>
+    <li><span>Research assistant, UBC Mathematics</span><span class="meta">May – Sept 2026</span></li>
+    <li><span>Line cook, The Spot on the Dock</span><span class="meta">Summers 2024 and 2025</span></li>
+    <li><span>Customer service, REI Co-op</span><span class="meta">May 2023 – Aug 2024</span></li>
+    <li><span>Line cook, Feldman's Bagels</span><span class="meta">Dec 2022 – May 2023</span></li>
+  </ol>
+</section>
 
-      <article class="project" id="crash-tested">
-        <h2 class="project__head">Crash Tested <span class="meta">2025</span></h2>
-        <p>A random forest model that predicts which Metro Vancouver businesses survive recessions, trained on
-          20 years of business licence data. Second place at UBC's Data Quest hackathon.</p>
-        <figure class="frame"><img src="/assets/projects/crash-tested.svg" width="1440" height="810" loading="lazy"
-          alt="Crash Tested title slide: 'The businesses built to outlast recessions'"></figure>
-        <figure class="frame">
-          <picture>
-            <source srcset="/assets/projects/pe75somghtdbqijbjvyy.avif" type="image/avif">
-            <img src="/assets/projects/business_vulnerability.png" width="3567" height="2366" loading="lazy"
-              alt="Bar chart of survival rate during crises by business type: janitorial services and trades near 0.75 in green, vending machines lowest at 0.05 in red">
-          </picture>
-        </figure>
-        <a class="project__link mono" href="https://github.com/fisher-mw/dsci-hackathon-2025/tree/main" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
-      </article>
-
-      <article class="project" id="minecraft">
-        <h2 class="project__head">Minecraft newsletter model <span class="meta">2025</span></h2>
-        <p>A kNN model that predicts which players on UBC's Minecraft server will subscribe to its newsletter,
-          using play data from the server's API.</p>
-        <figure class="frame"><img src="/assets/projects/minecraft.svg" width="1440" height="810" loading="lazy"
-          alt="Title card 'UBC Minecraft Newsletter Inference Model' over a Minecraft sunset"></figure>
-        <figure class="frame">
-          <picture>
-            <source srcset="/assets/projects/rzuqr92potztwat8tioz.avif" type="image/avif">
-            <source srcset="/assets/projects/choose_k_img.svg" type="image/svg+xml">
-            <img src="/assets/projects/rzuqr92potztwat8tioz.jpg" width="504" height="504" loading="lazy"
-              alt="Line charts of accuracy against number of neighbours k, for pro players and new players">
-          </picture>
-        </figure>
-        <a class="project__link mono" href="https://github.com/fisher-mw/Minecraft-Newsletter-Analytics/tree/main" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
-      </article>
-
-      <article class="project" id="cribs">
-        <h2 class="project__head">Cribs <span class="meta">2024</span></h2>
-        <p>A swipe-to-match app connecting landlords and tenants for short-term rentals, built in 12 hours. Won
-          Most Likely to Be a Startup at HackCamp 2024.</p>
-        <figure class="frame">
-          <picture>
-            <source srcset="/assets/projects/hnkmo1v014uclowljys2.avif" type="image/avif">
-            <img src="/assets/projects/UX_UI_Main.png" width="5006" height="2410" loading="lazy"
-              alt="Cribs mobile screens: sign-in, rental listings with prices, and a match screen">
-          </picture>
-        </figure>
-        <a class="project__link mono" href="https://devpost.com/software/cribs" target="_blank" rel="noopener noreferrer">Devpost page</a>
-      </article>
-
-      <article class="project" id="anderson-darling">
-        <h2 class="project__head">Anderson-Darling normality analysis <span class="meta">2024</span></h2>
-        <p>A Java desktop app that loads CSV data and tests whether it is normally distributed with the
-          Anderson-Darling test, with saved sessions and unit tests.</p>
-        <figure class="frame"><img src="/assets/projects/AndersonDarling.webp" width="672" height="504" loading="lazy"
-          alt="3D surface plot of a bivariate normal distribution, coloured from blue to yellow"></figure>
-        <figure class="frame">
-          <picture>
-            <source srcset="/assets/projects/jns2wuqc0pmmassmgtef.avif" type="image/avif">
-            <img src="/assets/projects/normality.png" width="726" height="481" loading="lazy"
-              alt="The app's home screen: 'Welcome to Normality Tester' with buttons to load and clear data">
-          </picture>
-        </figure>
-        <a class="project__link mono" href="https://github.com/fisher-mw/Statistical-Inference-CPSC210/tree/main" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
-      </article>
-
-      <p class="downloads mono"><a href="/assets/projects/archive.zip" download>Download project figures (zip)</a></p>
-
-      <section class="block" id="roles" aria-labelledby="roles-label">
-        <h2 class="label" id="roles-label">Roles</h2>
-        <ol class="ledger">
-          <li><span>Software engineer, GeoComply</span><span class="meta">Sept 2026 – Jan 2027</span></li>
-          <li><span>Development coordinator, UBC ThunderBikes</span><span class="meta">Sept 2026 – present</span></li>
-          <li><span>Data consultant, Across Indonesian Seas</span><span class="meta">June – Sept 2026</span></li>
-          <li><span>Research assistant, UBC Mathematics</span><span class="meta">May – Sept 2026</span></li>
-          <li><span>Line cook, The Spot on the Dock</span><span class="meta">Summers 2024 and 2025</span></li>
-          <li><span>Customer service, REI Co-op</span><span class="meta">May 2023 – Aug 2024</span></li>
-          <li><span>Line cook, Feldman's Bagels</span><span class="meta">Dec 2022 – May 2023</span></li>
-        </ol>
-      </section>
-
-      <section class="block" id="courses" aria-labelledby="courses-label">
-        <h2 class="label" id="courses-label">Courses</h2>
-        <ul class="ledger">
-          <li><a href="https://ubc-cs.github.io/cpsc330-2025S1/syllabus.html" target="_blank" rel="noopener noreferrer">Applied Machine Learning</a><span class="meta">CPSC 330</span></li>
-          <li><a href="https://www.cs.ubc.ca/~hkhosrav/Courses/CPSC304/2016S1/course-info/info_course_outline.htm" target="_blank" rel="noopener noreferrer">Relational Databases</a><span class="meta">CPSC 304</span></li>
-          <li><a href="https://www.cs.ubc.ca/~cheeren/teaching/Syllabus.pdf" target="_blank" rel="noopener noreferrer">Data Structures and Algorithms</a><span class="meta">CPSC 221</span></li>
-          <li><a href="https://www.cs.ubc.ca/~feeley/cs213/2011w1/" target="_blank" rel="noopener noreferrer">Computer Systems</a><span class="meta">CPSC 213</span></li>
-          <li><a href="https://www.cs.ubc.ca/course-section/cpsc-210-101-2023w" target="_blank" rel="noopener noreferrer">Principles of Software Design</a><span class="meta">CPSC 210</span></li>
-          <li><a href="https://oldwww.math.ubc.ca/php/MathNet/courseinfo.php?session=2023W&amp;t=outline&amp;name=307:202" target="_blank" rel="noopener noreferrer">Applied Linear Algebra</a><span class="meta">MATH 307</span></li>
-          <li><a href="https://personal.math.ubc.ca/~perkins/302outline.pdf" target="_blank" rel="noopener noreferrer">Introduction to Probability</a><span class="meta">MATH 302</span></li>
-          <li><a href="https://oldwww.math.ubc.ca/php/MathNet/courseinfo.php?session=2021S&amp;t=outline&amp;name=200:921" target="_blank" rel="noopener noreferrer">Multivariable Calculus</a><span class="meta">MATH 200</span></li>
-          <li><a href="https://www.stat.ubc.ca/sites/default/files/course_outlines/syllabus_stat_306_w2_2023_revised.pdf" target="_blank" rel="noopener noreferrer">Finding Relationships in Data</a><span class="meta">STAT 306</span></li>
-        </ul>
-      </section>
-
-      <footer class="colophon mono">&copy; 2026 Fisher Munson-Warnken</footer>
-    </main>
-  </div>
-</body>
-</html>
+<section class="block" id="courses" aria-labelledby="courses-label">
+  <h2 class="label" id="courses-label">Courses</h2>
+  <ul class="ledger">
+    <li><a href="https://ubc-cs.github.io/cpsc330-2025S1/syllabus.html" target="_blank" rel="noopener noreferrer">Applied Machine Learning</a><span class="meta">CPSC 330</span></li>
+    <li><a href="https://www.cs.ubc.ca/~hkhosrav/Courses/CPSC304/2016S1/course-info/info_course_outline.htm" target="_blank" rel="noopener noreferrer">Relational Databases</a><span class="meta">CPSC 304</span></li>
+    <li><a href="https://www.cs.ubc.ca/~cheeren/teaching/Syllabus.pdf" target="_blank" rel="noopener noreferrer">Data Structures and Algorithms</a><span class="meta">CPSC 221</span></li>
+    <li><a href="https://www.cs.ubc.ca/~feeley/cs213/2011w1/" target="_blank" rel="noopener noreferrer">Computer Systems</a><span class="meta">CPSC 213</span></li>
+    <li><a href="https://www.cs.ubc.ca/course-section/cpsc-210-101-2023w" target="_blank" rel="noopener noreferrer">Principles of Software Design</a><span class="meta">CPSC 210</span></li>
+    <li><a href="https://oldwww.math.ubc.ca/php/MathNet/courseinfo.php?session=2023W&amp;t=outline&amp;name=307:202" target="_blank" rel="noopener noreferrer">Applied Linear Algebra</a><span class="meta">MATH 307</span></li>
+    <li><a href="https://personal.math.ubc.ca/~perkins/302outline.pdf" target="_blank" rel="noopener noreferrer">Introduction to Probability</a><span class="meta">MATH 302</span></li>
+    <li><a href="https://oldwww.math.ubc.ca/php/MathNet/courseinfo.php?session=2021S&amp;t=outline&amp;name=200:921" target="_blank" rel="noopener noreferrer">Multivariable Calculus</a><span class="meta">MATH 200</span></li>
+    <li><a href="https://www.stat.ubc.ca/sites/default/files/course_outlines/syllabus_stat_306_w2_2023_revised.pdf" target="_blank" rel="noopener noreferrer">Finding Relationships in Data</a><span class="meta">STAT 306</span></li>
+  </ul>
+</section>
