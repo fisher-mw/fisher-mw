@@ -34,3 +34,22 @@ Home shows a "Recently" shelf from `site/_data/recent.json`. It stays hidden whi
 - `note` (optional): your post about it; the cover links there and shows "My note".
 - `link` (optional): an outside page instead, such as the album on a streaming service. Opens in a new tab.
 - Order in the file is the order on the page, so put the newest first.
+
+### Life (photos and videos)
+`/life` shows everything listed in `site/_data/media.json`, top to bottom, in one column.
+
+1. Put the file in `site/assets/media/` (photos: `.jpg`/`.webp`; videos: `.mp4`).
+2. Add a line to `site/_data/media.json`, newest first:
+
+```json
+[
+  { "src": "/assets/media/ski.jpg", "alt": "Skiing at Whistler in fresh snow", "caption": "Whistler, January", "width": 1600, "height": 2000 },
+  { "kind": "video", "src": "/assets/media/climb.mp4", "poster": "/assets/media/climb.jpg", "alt": "Climbing a route at the gym" }
+]
+```
+
+- `alt` describes the picture for people who can't see it (required).
+- `caption` (optional) shows under it.
+- `width`/`height` (optional, the file's pixel size) stop the page jumping while it loads.
+- Videos play only when tapped; `poster` is the still shown before that.
+- Keep photos under about 500 KB (export at around 1600px wide).
