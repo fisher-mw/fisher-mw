@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fisher Munson-Warnken</title>
+  <meta name="description" content="Fisher Munson-Warnken works on digital identity in fraud and cybersecurity: how AI agents are identified, and how agentic commerce can scale.">
+
+  <!-- Set the theme before first paint so the page never flashes the wrong one. -->
+  <script>
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem('theme')
+        || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch { /* storage blocked: keep the light default */ }
+  </script>
+
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/website/favicon-96x96.png">
+  <link rel="apple-touch-icon" href="/assets/website/favicon-96x96.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap">
+
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <script type="module" src="/js/main.js"></script>
+</head>
+<body>
+  <div class="page" id="top">
+    <header class="masthead">
+      <a class="masthead__name" href="#top">Fisher Munson-Warnken</a>
+      <nav class="masthead__nav" aria-label="Sections">
+        <a href="#work">Work</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
+          <img class="theme-toggle__to-dark" src="/assets/website/night-mode.png" alt="" width="20" height="20">
+          <picture class="theme-toggle__to-light">
+            <source srcset="/assets/website/UI_Elements_101-128.webp" type="image/webp">
+            <img src="/assets/website/light-mode.png" alt="" width="20" height="20">
+          </picture>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="row" id="work" aria-labelledby="work-label">
+        <h2 class="row__label" id="work-label">Work</h2>
+        <div class="row__body"></div>
+      </section>
+
+      <section class="row" id="projects" aria-labelledby="projects-label">
+        <h2 class="row__label" id="projects-label">Projects</h2>
+        <div class="row__body"></div>
+      </section>
+
+      <section class="row" id="courses" aria-labelledby="courses-label">
+        <h2 class="row__label" id="courses-label">Courses</h2>
+        <div class="row__body"></div>
+      </section>
+
+      <section class="row" id="notes" aria-labelledby="notes-label">
+        <h2 class="row__label" id="notes-label">Notes</h2>
+        <div class="row__body"></div>
+      </section>
+
+      <section class="row" id="contact" aria-labelledby="contact-label">
+        <h2 class="row__label" id="contact-label">Contact</h2>
+        <div class="row__body">
+          <p><a href="mailto:fishermunsonwarnken@gmail.com">fishermunsonwarnken@gmail.com</a></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="colophon">
+      <p>&copy; 2026 Fisher Munson-Warnken</p>
+      <ul>
+        <li><a href="https://github.com/fisher-mw" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/fishermw" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="/assets/personal/resume.pdf" target="_blank" rel="noopener noreferrer">Résumé</a></li>
+      </ul>
+    </footer>
+  </div>
+</body>
+</html>
