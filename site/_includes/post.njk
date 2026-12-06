@@ -1,0 +1,17 @@
+---
+layout: base.njk
+styles: [notes.css]
+---
+<article class="post">
+  <header class="post__head">
+    <h1 class="post__title">{{ title }}</h1>
+    <p class="post__meta meta">
+      <span>{{ subject }}</span>
+      <time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time>
+    </p>
+  </header>
+  <div class="prose">
+    {{ content | safe }}
+  </div>
+  <p class="post__back mono"><a href="/notes/">All notes</a></p>
+</article>
