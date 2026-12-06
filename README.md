@@ -1,20 +1,8 @@
-## Hello, I'm Fisher Munson-Warnken! 
-- I am currently working on Release, a full stack mobile app with the goal of cutting down screen time by means of social reinforcement.
-- Please feel free to reach out to me at fishermunsonwarnken@gmail.com for inquiries 
-  
+## Hello, I'm Fisher Munson-Warnken!
+- I work on digital identity in fraud and cybersecurity, especially how AI agents are identified, and on scaling agentic commerce.
+- Please feel free to reach out to me at fishermunsonwarnken@gmail.com for inquiries.
+
 View www.fishermw.com to learn more.
 
-<!--
-**fisher-mw/fisher-mw** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
-
-Here are some ideas to get you started:
-
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+### This repo
+The portfolio is a static site in `site/`, served by Netlify with no build step (see `netlify.toml`).

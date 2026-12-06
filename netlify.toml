@@ -1,7 +1,6 @@
+# Static site, no build step: Netlify serves site/ as-is.
 [build]
-  base    = "portfolio-react"
-  command = "npm install && node node_modules/vite/bin/vite.js build"
-  publish = "dist"
+  publish = "site"
 
 [[headers]]
   for = "/*"

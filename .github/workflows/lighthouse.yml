@@ -3,9 +3,9 @@ name: Lighthouse CI
 # Run this script every time you push to the main branch or open a pull request
 on:
   push:
-    branches: [ main ]
+    branches: [ reactBuild ]
   pull_request:
-    branches: [ main ]
+    branches: [ reactBuild ]
 
 jobs:
   lhci:
