@@ -113,3 +113,37 @@ Files: `site/index.html`, `site/404.html`, `site/robots.txt`, `netlify.toml`, `R
 ### Final review
 
 - [ ] One fresh reviewer (superpowers:requesting-code-review) over `main` after PR 8: spec coverage, accessibility, broken links.
+
+---
+
+## v2 revision (2026-12-06): blue gradient redesign
+
+Supersedes PRs 4–7 above. PRs 1–3 shipped the v1 look and are restyled by PR 8 (the existing PR #8 branch, `revamp/4-lists`). Spec v2 is authoritative.
+
+### PR 8 (#8): Restyle to the blue gradient; Work page
+- Replace `tokens.css`/`base.css` with spec v2 tokens: gradient, Newsreader + IBM Plex Mono, jrhu three-column layout, `aria-current` yellow nav.
+- Remove v1-only pieces: ID card (`card.css`), typing (`typing.js`), theme toggle (`theme.js`, head theme script), greyscale filter.
+- `index.html` (Home): bio + footnotes, facts list, portrait sketch.
+- `work.html` (Work): projects with full-colour media (moved from Home), roles, courses, zip link.
+- Preview checklist: gradient and colours match; yellow only on the current page; Work page lists everything; pictures in colour; phone layout.
+
+### PR 9 (#9): Contact form, restyled to v2
+Rebase onto the merged PR 8; restyle `form.css` to the white-on-blue look; the form lives on Home under the facts.
+
+### PR 10: Notes (Markdown posts)
+Add Eleventy (`package.json` at the repo root, `netlify.toml` `command = "npx @11ty/eleventy"`, publish `_site`). Move pages into templates with a shared layout (header, nav, footer). `notes/*.md` with front matter `title`, `date`, `media` (book | album), `subject` (e.g. "Thinking, Fast and Slow by Daniel Kahneman"). `/notes` lists posts as jrhu does: title, then the opening lines. Two placeholder posts for Fisher to replace.
+
+### PR 11: Recent reads and albums
+`site/_data/recent.json` (or `_data/recent.json` under Eleventy): `[{ type: "book"|"album", title, by, cover, note? }]` with `note` linking to a post. Shown on Home under "Recently": two short rows of covers with title and author/artist in mono.
+
+### PR 12: Life (media)
+`media/` folder + `_data/media.json`: `[{ src, alt, caption?, kind: "image"|"video" }]`. `/life` shows them in one centred column (jrhu Life). README section on how to add an item.
+
+### PR 13: Cursor accent
+As old PR 6, recoloured: a small yellow dot that eases toward the pointer and becomes a ring over links. Only with a fine pointer and motion allowed.
+
+### PR 14: Polish
+SEO and Open Graph meta, 404 page, cache headers, Lighthouse ≥ 0.9.
+
+### PR 15: Make `main` the live branch
+As old PR 8.

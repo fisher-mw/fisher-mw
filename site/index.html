@@ -1,236 +1,78 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Fisher Munson-Warnken</title>
   <meta name="description" content="Fisher Munson-Warnken works on digital identity in fraud and cybersecurity: how AI agents are identified, and how agentic commerce can scale.">
-
-  <!-- Set the theme before first paint so the page never flashes the wrong one. -->
-  <script>
-    try {
-      document.documentElement.dataset.theme = localStorage.getItem('theme')
-        || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    } catch { /* storage blocked: keep the light default */ }
-  </script>
+  <meta name="theme-color" content="#0A2552">
 
   <link rel="icon" type="image/png" sizes="96x96" href="/assets/website/favicon-96x96.png">
   <link rel="apple-touch-icon" href="/assets/website/favicon-96x96.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
 
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/base.css">
-  <link rel="stylesheet" href="/css/card.css">
-  <link rel="stylesheet" href="/css/lists.css">
-  <script type="module" src="/js/main.js"></script>
 </head>
 <body>
-  <div class="page" id="top">
-    <header class="masthead">
-      <h1><a class="masthead__name" href="#top">Fisher Munson-Warnken</a></h1>
-      <nav class="masthead__nav" aria-label="Sections">
-        <a href="#work">Work</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
-        <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
-          <img class="theme-toggle__to-dark" src="/assets/website/night-mode.png" alt="" width="20" height="20">
-          <picture class="theme-toggle__to-light">
-            <source srcset="/assets/website/UI_Elements_101-128.webp" type="image/webp">
-            <img src="/assets/website/light-mode.png" alt="" width="20" height="20">
-          </picture>
-        </button>
-      </nav>
-    </header>
+  <!-- shortcut: header/nav/footer are copied into each page; the Notes PR's build step turns them into one shared layout. -->
+  <div class="layout">
+    <a class="site-name" href="/" aria-current="page">Fisher Munson-Warnken</a>
 
-    <main>
-      <section class="card" aria-labelledby="card-title">
-        <h2 class="card__title" id="card-title">Identification</h2>
-        <div class="card__photo"><img src="/assets/personal/portrait-sketch.jpeg" width="1575" height="1211"
-             alt="Pencil sketch of Fisher wearing a shark hood"></div>
-        <dl class="card__fields">
-          <dt>Name</dt>
-          <dd><span class="visually-hidden">Fisher Munson-Warnken</span><span data-type aria-hidden="true">Fisher Munson-Warnken</span></dd>
-          <dt>Occupation</dt>
-          <dd>Software engineer, GeoComply</dd>
+    <nav class="site-nav" aria-label="Site">
+      <ul class="pages">
+        <li><a href="/work">Work</a></li>
+      </ul>
+      <ul class="links">
+        <li><a href="https://github.com/fisher-mw" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/fishermw" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="mailto:fishermunsonwarnken@gmail.com">Email</a></li>
+        <li><a href="/assets/personal/resume.pdf" target="_blank" rel="noopener noreferrer">Résumé</a></li>
+      </ul>
+    </nav>
+
+    <main class="content">
+      <h1 class="visually-hidden">Fisher Munson-Warnken</h1>
+
+      <p>I work on identity: how a system knows who, or what, it is dealing with.</p>
+      <p>
+        Right now that means <em>AI agents</em>. When software acts for a person, fraud and security teams
+        need a way to tell a sanctioned agent from an impersonator.<sup><a id="fnref1" href="#fn1" aria-label="Note 1">1</a></sup>
+        I'm also interested in <em>agentic commerce</em>, and in what it would take for people to trust agents
+        to buy things for them at scale.<sup><a id="fnref2" href="#fn2" aria-label="Note 2">2</a></sup>
+      </p>
+      <p>Away from the keyboard I read, listen to albums front to back, and write short notes about both.</p>
+
+      <section class="block" aria-label="Facts">
+        <dl class="facts">
           <dt>Currently</dt>
-          <dd>Vancouver, BC</dd>
+          <dd>Software engineer at GeoComply, Vancouver</dd>
+          <dt>Studying</dt>
+          <dd>Computer science and statistics, UBC</dd>
           <dt>Interests</dt>
-          <dd>Agent identity, agentic commerce</dd>
+          <dd>Agent identity<br>Fraud and security<br>Agentic commerce</dd>
         </dl>
       </section>
 
-      <p class="bio">
-        I work on identity: how a system knows who, or what, it is dealing with. Right now that means
-        <em>AI agents</em>. When software acts for a person, fraud and security teams need a way to tell a
-        sanctioned agent from an impersonator.<sup><a id="fnref1" href="#fn1" aria-label="Note 1">1</a></sup>
-        I'm also interested in <em>agentic commerce</em>, and in what it would take for people to trust
-        agents to buy things for them at scale.<sup><a id="fnref2" href="#fn2" aria-label="Note 2">2</a></sup>
-        I study computer science and statistics at UBC.
-      </p>
-
-      <section class="row" id="work" aria-labelledby="work-label">
-        <h2 class="row__label" id="work-label">Work</h2>
-        <div class="row__body">
-          <ol class="ledger">
-            <li><span>Software engineer, GeoComply</span><span class="ledger__meta">Sept 2026 – Jan 2027</span></li>
-            <li><span>Development coordinator, UBC ThunderBikes</span><span class="ledger__meta">Sept 2026 – present</span></li>
-            <li><span>Data consultant, Across Indonesian Seas</span><span class="ledger__meta">June – Sept 2026</span></li>
-            <li><span>Research assistant, UBC Mathematics</span><span class="ledger__meta">May – Sept 2026</span></li>
-            <li><span>Line cook, The Spot on the Dock</span><span class="ledger__meta">Summers 2024 and 2025</span></li>
-            <li><span>Customer service, REI Co-op</span><span class="ledger__meta">May 2023 – Aug 2024</span></li>
-            <li><span>Line cook, Feldman's Bagels</span><span class="ledger__meta">Dec 2022 – May 2023</span></li>
-          </ol>
-        </div>
+      <section class="block" aria-label="Notes">
+        <ol class="footnotes">
+          <li id="fn1">At GeoComply I built the GitOps pipeline that ships configuration for its geolocation
+            and anti-fraud SDK to 3,100 operators. <a href="#fnref1" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+          <li id="fn2">My explainable credit-risk model, eXAI, came from the same question: why should anyone
+            trust an automated decision? <a href="#fnref2" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+        </ol>
       </section>
 
-      <section class="row" id="projects" aria-labelledby="projects-label">
-        <h2 class="row__label" id="projects-label">Projects</h2>
-        <div class="row__body">
-          <details class="project">
-            <summary><span class="project__title">Release</span><span class="ledger__meta">2026</span></summary>
-            <div class="project__body">
-              <p>A social app that uses encouragement from friends to cut screen time. More than 50 students
-                used it daily, saving over 750 hours between them.</p>
-              <figure><img src="/assets/projects/Cover.svg" width="1440" height="810" loading="lazy"
-                alt="Release cover: the app's profile screen on a phone, under the line 'The social network for logging off'"></figure>
-              <a href="https://testflight.apple.com/join/9gccQrFr" target="_blank" rel="noopener noreferrer">TestFlight beta</a>
-            </div>
-          </details>
-
-          <details class="project">
-            <summary><span class="project__title">eXAI: credit card default classifier</span><span class="ledger__meta">2026</span></summary>
-            <div class="project__body">
-              <p>Predicts whether a client will miss their next credit card payment, and uses SHAP to explain
-                which factors drove each prediction.</p>
-              <figure><img src="/assets/projects/default_classifier.png" width="420" height="200" loading="lazy"
-                alt="The word 'Defaulted' stamped at an angle"></figure>
-              <a href="https://github.com/fisher-mw/CPSC-330-Project" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
-            </div>
-          </details>
-
-          <details class="project">
-            <summary><span class="project__title">Crash Tested</span><span class="ledger__meta">2025</span></summary>
-            <div class="project__body">
-              <p>A random forest model that predicts which Metro Vancouver businesses survive recessions,
-                trained on 20 years of business licence data. Second place at UBC's Data Quest hackathon.</p>
-              <figure><img src="/assets/projects/crash-tested.svg" width="1440" height="810" loading="lazy"
-                alt="Crash Tested title slide: 'The businesses built to outlast recessions'"></figure>
-              <figure>
-                <picture>
-                  <source srcset="/assets/projects/pe75somghtdbqijbjvyy.avif" type="image/avif">
-                  <img src="/assets/projects/business_vulnerability.png" width="3567" height="2366" loading="lazy"
-                    alt="Bar chart of survival rate during crises by business type: janitorial services and trades near 0.75, vending machines lowest at 0.05">
-                </picture>
-              </figure>
-              <a href="https://github.com/fisher-mw/dsci-hackathon-2025/tree/main" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
-            </div>
-          </details>
-
-          <details class="project">
-            <summary><span class="project__title">Minecraft newsletter model</span><span class="ledger__meta">2025</span></summary>
-            <div class="project__body">
-              <p>A kNN model that predicts which players on UBC's Minecraft server will subscribe to its
-                newsletter, using play data from the server's API.</p>
-              <figure><img src="/assets/projects/minecraft.svg" width="1440" height="810" loading="lazy"
-                alt="Title card 'UBC Minecraft Newsletter Inference Model' over a Minecraft sunset"></figure>
-              <figure>
-                <picture>
-                  <source srcset="/assets/projects/rzuqr92potztwat8tioz.avif" type="image/avif">
-                  <source srcset="/assets/projects/choose_k_img.svg" type="image/svg+xml">
-                  <img src="/assets/projects/rzuqr92potztwat8tioz.jpg" width="504" height="504" loading="lazy"
-                    alt="Line charts of accuracy against number of neighbours k, for pro players and new players">
-                </picture>
-              </figure>
-              <a href="https://github.com/fisher-mw/Minecraft-Newsletter-Analytics/tree/main" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
-            </div>
-          </details>
-
-          <details class="project">
-            <summary><span class="project__title">Cribs</span><span class="ledger__meta">2024</span></summary>
-            <div class="project__body">
-              <p>A swipe-to-match app connecting landlords and tenants for short-term rentals, built in 12 hours.
-                Won Most Likely to Be a Startup at HackCamp 2024.</p>
-              <figure>
-                <picture>
-                  <source srcset="/assets/projects/hnkmo1v014uclowljys2.avif" type="image/avif">
-                  <img src="/assets/projects/UX_UI_Main.png" width="5006" height="2410" loading="lazy"
-                    alt="Cribs mobile screens: sign-in, rental listings with prices, and a match screen">
-                </picture>
-              </figure>
-              <a href="https://devpost.com/software/cribs" target="_blank" rel="noopener noreferrer">Devpost page</a>
-            </div>
-          </details>
-
-          <details class="project">
-            <summary><span class="project__title">Anderson-Darling normality analysis</span><span class="ledger__meta">2024</span></summary>
-            <div class="project__body">
-              <p>A Java desktop app that loads CSV data and tests whether it is normally distributed with the
-                Anderson-Darling test, with saved sessions and unit tests.</p>
-              <figure><img src="/assets/projects/AndersonDarling.webp" width="672" height="504" loading="lazy"
-                alt="3D surface plot of a bivariate normal distribution"></figure>
-              <figure>
-                <picture>
-                  <source srcset="/assets/projects/jns2wuqc0pmmassmgtef.avif" type="image/avif">
-                  <img src="/assets/projects/normality.png" width="726" height="481" loading="lazy"
-                    alt="The app's home screen: 'Welcome to Normality Tester' with buttons to load and clear data">
-                </picture>
-              </figure>
-              <a href="https://github.com/fisher-mw/Statistical-Inference-CPSC210/tree/main" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
-            </div>
-          </details>
-
-          <p class="downloads"><a href="/assets/projects/archive.zip" download>Download project figures (zip)</a></p>
-        </div>
+      <section class="block" aria-label="Portrait">
+        <img class="frame portrait" src="/assets/personal/portrait-sketch.jpeg" width="1575" height="1211"
+             alt="Pencil sketch of Fisher wearing a shark hood">
       </section>
 
-      <section class="row" id="courses" aria-labelledby="courses-label">
-        <h2 class="row__label" id="courses-label">Courses</h2>
-        <div class="row__body">
-          <ul class="courses">
-            <li><span class="courses__code">CPSC 330</span> <a href="https://ubc-cs.github.io/cpsc330-2025S1/syllabus.html" target="_blank" rel="noopener noreferrer">Applied Machine Learning</a></li>
-            <li><span class="courses__code">CPSC 304</span> <a href="https://www.cs.ubc.ca/~hkhosrav/Courses/CPSC304/2016S1/course-info/info_course_outline.htm" target="_blank" rel="noopener noreferrer">Relational Databases</a></li>
-            <li><span class="courses__code">CPSC 221</span> <a href="https://www.cs.ubc.ca/~cheeren/teaching/Syllabus.pdf" target="_blank" rel="noopener noreferrer">Data Structures and Algorithms</a></li>
-            <li><span class="courses__code">CPSC 213</span> <a href="https://www.cs.ubc.ca/~feeley/cs213/2011w1/" target="_blank" rel="noopener noreferrer">Computer Systems</a></li>
-            <li><span class="courses__code">CPSC 210</span> <a href="https://www.cs.ubc.ca/course-section/cpsc-210-101-2023w" target="_blank" rel="noopener noreferrer">Principles of Software Design</a></li>
-            <li><span class="courses__code">MATH 307</span> <a href="https://oldwww.math.ubc.ca/php/MathNet/courseinfo.php?session=2023W&amp;t=outline&amp;name=307:202" target="_blank" rel="noopener noreferrer">Applied Linear Algebra</a></li>
-            <li><span class="courses__code">MATH 302</span> <a href="https://personal.math.ubc.ca/~perkins/302outline.pdf" target="_blank" rel="noopener noreferrer">Introduction to Probability</a></li>
-            <li><span class="courses__code">MATH 200</span> <a href="https://oldwww.math.ubc.ca/php/MathNet/courseinfo.php?session=2021S&amp;t=outline&amp;name=200:921" target="_blank" rel="noopener noreferrer">Multivariable Calculus</a></li>
-            <li><span class="courses__code">STAT 306</span> <a href="https://www.stat.ubc.ca/sites/default/files/course_outlines/syllabus_stat_306_w2_2023_revised.pdf" target="_blank" rel="noopener noreferrer">Finding Relationships in Data</a></li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="row" id="notes" aria-labelledby="notes-label">
-        <h2 class="row__label" id="notes-label">Notes</h2>
-        <div class="row__body">
-          <ol class="notes">
-            <li id="fn1">At GeoComply I built the GitOps pipeline that ships configuration for its geolocation
-              and anti-fraud SDK to 3,100 operators. <a href="#fnref1" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
-            <li id="fn2">My explainable credit-risk model (eXAI) came from the same question: why should anyone
-              trust an automated decision? <a href="#fnref2" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
-          </ol>
-        </div>
-      </section>
-
-      <section class="row" id="contact" aria-labelledby="contact-label">
-        <h2 class="row__label" id="contact-label">Contact</h2>
-        <div class="row__body">
-          <p><a href="mailto:fishermunsonwarnken@gmail.com">fishermunsonwarnken@gmail.com</a></p>
-        </div>
-      </section>
+      <footer class="colophon mono">&copy; 2026 Fisher Munson-Warnken</footer>
     </main>
-
-    <footer class="colophon">
-      <p>&copy; 2026 Fisher Munson-Warnken</p>
-      <ul>
-        <li><a href="https://github.com/fisher-mw" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-        <li><a href="https://www.linkedin.com/in/fishermw" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-        <li><a href="/assets/personal/resume.pdf" target="_blank" rel="noopener noreferrer">Résumé</a></li>
-      </ul>
-    </footer>
   </div>
 </body>
 </html>
