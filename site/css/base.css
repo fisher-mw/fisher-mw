@@ -250,6 +250,34 @@ sup a {
   }
 }
 
-.portrait {
-  width: 9rem;
+/* Home: the pencil sketch drawn in white on the sky, behind the text. */
+body {
+  position: relative;
+}
+
+.sketch {
+  position: absolute;
+  top: 3vh;
+  left: 58%;
+  z-index: 0;
+  width: min(86vw, 640px);
+  transform: translateX(-50%) rotate(-3deg);
+  opacity: .38;
+  pointer-events: none;
+  user-select: none;
+}
+
+.sketch ~ .layout {
+  position: relative;
+  z-index: 1;
+}
+
+html {
+  overflow-x: clip; /* the sketch may reach past the viewport edge; never scroll sideways for it */
+}
+
+@media (max-width: 899px) {
+  .sketch {
+    left: 50%;
+  }
 }
