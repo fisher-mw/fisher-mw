@@ -16,6 +16,8 @@
 
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/form.css">
+  <script type="module" src="/js/main.js"></script>
 </head>
 <body>
   <!-- shortcut: header/nav/footer are copied into each page; the Notes PR's build step turns them into one shared layout. -->
@@ -64,6 +66,25 @@
           <li id="fn2">My explainable credit-risk model, eXAI, came from the same question: why should anyone
             trust an automated decision? <a href="#fnref2" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
         </ol>
+      </section>
+
+      <section class="block" id="contact" aria-labelledby="contact-label">
+        <h2 class="label" id="contact-label">Write to me</h2>
+        <form class="contact" action="https://formspree.io/f/mjgejrlk" method="POST">
+          <label>Name
+            <input type="text" name="name" autocomplete="name" required>
+          </label>
+          <label>Email
+            <input type="email" name="email" autocomplete="email" required>
+          </label>
+          <label>Message
+            <textarea name="message" rows="4" required></textarea>
+          </label>
+          <!-- Formspree honeypot: bots fill it, people never see it. -->
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+          <button type="submit">Send message</button>
+          <p class="contact__status" role="status"></p>
+        </form>
       </section>
 
       <section class="block" aria-label="Portrait">

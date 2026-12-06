@@ -1,0 +1,69 @@
+/* Contact form: quiet white lines on the sky. */
+.contact {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.contact label {
+  display: grid;
+  gap: .25rem;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: var(--text-small);
+}
+
+.contact input,
+.contact textarea {
+  width: 100%;
+  padding: .3rem 0;
+  border: 0;
+  border-bottom: 1px solid rgb(255 255 255 / .4);
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--serif);
+  font-size: var(--text-body);
+}
+
+.contact textarea {
+  resize: vertical;
+}
+
+.contact input:focus,
+.contact textarea:focus {
+  border-bottom-color: var(--text);
+}
+
+.contact button {
+  justify-self: start;
+  padding: .45rem 1.1rem;
+  border: 1px solid rgb(255 255 255 / .6);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: var(--text-small);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 150ms, color 150ms;
+}
+
+.contact button:hover {
+  background: var(--text);
+  color: var(--sky-top);
+}
+
+.contact button:disabled {
+  opacity: .6;
+  cursor: progress;
+}
+
+.contact__status:empty {
+  display: none;
+}
+
+.contact[data-state="error"] .contact__status {
+  padding-left: var(--space-1);
+  border-left: 2px solid var(--text);
+}
