@@ -1,0 +1,94 @@
+/* The hero: a typed identification card. */
+.card {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  background: var(--card);
+}
+
+.card__title {
+  grid-column: 1 / -1;
+  padding-bottom: var(--space-1);
+  border-bottom: 3px double var(--rule);
+  color: var(--carbon);
+}
+
+.card__photo {
+  align-self: start;
+  width: 9rem;
+  padding: 4px;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+}
+
+.card__fields {
+  display: grid;
+  grid-template-columns: 11ch 1fr;
+  gap: .25rem var(--space-2);
+  align-content: start;
+}
+
+.card__fields dt {
+  color: var(--carbon);
+}
+
+.card__fields dd {
+  margin: 0;
+}
+
+@media (min-width: 640px) {
+  .card {
+    grid-template-columns: auto 1fr;
+    padding: var(--space-3);
+  }
+}
+
+@media (max-width: 420px) {
+  .card__fields {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .card__fields dd + dt {
+    margin-top: var(--space-1);
+  }
+}
+
+/* Bio and footnotes */
+.bio {
+  margin-block: var(--space-3);
+  max-width: 64ch;
+}
+
+.bio sup,
+.notes sup {
+  line-height: 0;
+}
+
+.bio sup a {
+  padding-inline: .1em;
+  text-decoration: none;
+  color: var(--carbon);
+}
+
+.notes {
+  padding-left: 2ch;
+  list-style: decimal;
+  color: var(--carbon);
+  font-size: var(--step--1);
+}
+
+.notes li + li {
+  margin-top: var(--space-1);
+}
+
+.notes a[aria-label] {
+  text-decoration: none;
+}
+
+/* The sketch is on white paper; in dark mode invert it so it reads as a carbon copy. */
+[data-theme="dark"] .card__photo img {
+  filter: grayscale(1) invert(.86);
+}
