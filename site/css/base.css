@@ -48,12 +48,31 @@ a {
 }
 
 a:hover {
+  color: var(--highlight);
   text-decoration-color: currentColor;
 }
 
 :focus-visible {
   outline: 2px solid var(--highlight);
   outline-offset: 3px;
+}
+
+/* Scroll fade-in: opacity only, no movement. .js-reveal is set in the <head>
+   of base.njk; the script at the end of base.njk adds .is-in as each block
+   scrolls into view. Same selector as that script: keep the two in sync. */
+.js-reveal .content :is(h1, h2, h3, p, li, dt, dd, figure, pre, blockquote, header, footer):not(:is(p, li, dd, figure, blockquote, header) *) {
+  opacity: 0;
+  transition: opacity 500ms cubic-bezier(.2, .7, .2, 1);
+}
+
+.js-reveal .content .is-in {
+  opacity: 1;
+}
+
+@media print {
+  .js-reveal .content * {
+    opacity: 1 !important;
+  }
 }
 
 h1,
@@ -133,7 +152,7 @@ em {
 
 .site-nav a:hover,
 .site-name:hover {
-  color: var(--text);
+  color: var(--highlight);
 }
 
 .content {
