@@ -1,5 +1,6 @@
 ## Hello, I'm Fisher Munson-Warnken! 
-- I am currently working on Release, a full stack mobile app with the goal of cutting down screen time by means of social reinforcement.
+- As we speed up development with AI assisted engineering, the bottle-neck in the product pipeline is no longer the implementation. Product deployment must match the speed of development, which is where I come in.
+- Currently @ GeoComply as a Software Engineer working on deployment optimizations.
 - Please feel free to reach out to me at fishermunsonwarnken@gmail.com for inquiries 
   
 View www.fishermw.com to learn more.
