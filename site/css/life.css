@@ -1,0 +1,18 @@
+/* Life: one centred column of photos and videos, as on jrhu.me. */
+.life {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.life figure {
+  margin: 0;
+}
+
+.life img,
+.life video {
+  width: 100%;
+}
+
+.life figcaption {
+  margin-top: var(--space-1);
+}
