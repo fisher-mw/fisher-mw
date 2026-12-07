@@ -250,13 +250,13 @@ sup a {
   }
 }
 
-/* Home: the pencil sketch drawn in white on the sky, behind the text. */
+/* Home: the pencil sketch drawn in white on the sky, fixed behind the scrolling text. */
 body {
   position: relative;
 }
 
 .sketch {
-  position: absolute;
+  position: fixed; /* pinned to the viewport: the text scrolls over it */
   top: 3vh;
   left: 58%;
   z-index: 0;
