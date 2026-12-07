@@ -12,7 +12,17 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+  {#- Loaded as print CSS so it doesn't block rendering, then switched on. Fallback fonts show until it arrives. #}
+  {%- set fonts = "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" %}
+  <link rel="stylesheet" href="{{ fonts }}" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="{{ fonts }}"></noscript>
+
+  {#- Scroll fade-in (see .js-reveal in base.css). Skipped for reduced motion
+      and when IntersectionObserver is missing; without JS nothing is hidden. #}
+  <script>
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+      document.documentElement.classList.add('js-reveal');
+  </script>
 
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/base.css">
@@ -25,7 +35,7 @@
 </head>
 <body>
   {%- if sketch %}
-  <img class="sketch" src="/assets/personal/portrait-sketch-white.png" width="1107" height="1124" alt="" aria-hidden="true" fetchpriority="high">
+  <img class="sketch" src="/assets/personal/portrait-sketch-white.webp" width="960" height="975" alt="" aria-hidden="true" fetchpriority="high">
   {%- endif %}
   <div class="layout">
     <a class="site-name" href="/"{% if page.url == "/" %} aria-current="page"{% endif %}>Fisher Munson-Warnken</a>
@@ -59,5 +69,39 @@
       <footer class="colophon mono">&copy; 2026 Fisher Munson-Warnken</footer>
     </main>
   </div>
+  <script>
+    // Fade each block in once as it scrolls into view. Blocks that arrive
+    // together (e.g. on first load) are staggered slightly, top to bottom.
+    if (document.documentElement.classList.contains('js-reveal')) {
+      const io = new IntersectionObserver((entries) => {
+        entries.filter((e) => e.isIntersecting).forEach((e, i) => {
+          e.target.style.transitionDelay = i * 60 + 'ms';
+          e.target.classList.add('is-in');
+          io.unobserve(e.target);
+        });
+      }, { threshold: 0.15 });
+      // Same selector as .js-reveal in base.css: keep the two in sync.
+      document.querySelectorAll('.content :is(h1, h2, h3, p, li, dt, dd, figure, pre, blockquote, header, footer):not(:is(p, li, dd, figure, blockquote, header) *)')
+        .forEach((el) => io.observe(el));
+    }
+
+    // Aside: brighten the link and section crossing the middle of the
+    // viewport and fade the rest by how far away they are.
+    const links = [...document.querySelectorAll('.aside a')];
+    const targets = links.map((a) => document.getElementById(a.hash.slice(1)));
+    if (links.length && 'IntersectionObserver' in window) {
+      const setActive = (i) => links.forEach((a, j) => {
+        a.style.setProperty('--d', Math.abs(i - j));
+        targets[j]?.style.setProperty('--d', Math.abs(i - j));
+        if (i === j) a.setAttribute('aria-current', 'location');
+        else a.removeAttribute('aria-current');
+      });
+      setActive(0);
+      const spy = new IntersectionObserver((entries) => {
+        entries.filter((e) => e.isIntersecting).forEach((e) => setActive(targets.indexOf(e.target)));
+      }, { rootMargin: '-50% 0px -50% 0px' });
+      targets.forEach((t) => t && spy.observe(t));
+    }
+  </script>
 </body>
 </html>

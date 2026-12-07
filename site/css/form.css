@@ -46,12 +46,12 @@
   font-size: var(--text-small);
   font-weight: 500;
   cursor: pointer;
-  transition: background-color 150ms, color 150ms;
+  transition: border-color 150ms, color 150ms;
 }
 
 .contact button:hover {
-  background: var(--text);
-  color: var(--sky-top);
+  border-color: var(--highlight);
+  color: var(--highlight);
 }
 
 .contact button:disabled {

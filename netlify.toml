@@ -4,6 +4,11 @@
   base = "."
   command = "npm run build"
   publish = "_site"
+  # Manual deploys only, to save build credits. Git pushes and deploy previews
+  # are skipped (exit 0 = skip, exit 1 = build). A build runs only when a build
+  # hook starts it, because Netlify sets INCOMING_HOOK_URL for those:
+  #   curl -X POST -d {} https://api.netlify.com/build_hooks/<hook-id>
+  ignore = "if [ -n \"$INCOMING_HOOK_URL\" ]; then exit 1; else exit 0; fi"
 
 [build.environment]
   NODE_VERSION = "22"
