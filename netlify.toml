@@ -1,0 +1,15 @@
+# Eleventy builds site/ into _site/ (see eleventy.config.js).
+# base is set explicitly so the dashboard's old React base directory is ignored.
+[build]
+  base = "."
+  command = "npm run build"
+  publish = "_site"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"

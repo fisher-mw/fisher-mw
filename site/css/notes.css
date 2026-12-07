@@ -1,0 +1,85 @@
+/* Notes: the list (jrhu-style: title, then a few lines) and a single post. */
+.note-list__item + .note-list__item {
+  margin-top: var(--space-4);
+}
+
+.note-list__title {
+  font-size: 1.25rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.note-list__title:hover {
+  text-decoration: underline;
+  text-decoration-color: rgb(255 255 255 / .4);
+}
+
+.note-list__meta,
+.post__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--space-2);
+  margin-top: .15rem;
+}
+
+.note-list__summary {
+  margin-top: var(--space-1);
+}
+
+.post__title {
+  font-size: 1.6rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.prose {
+  margin-top: var(--space-3);
+}
+
+.prose h2,
+.prose h3 {
+  margin: var(--space-3) 0 var(--space-1);
+  font-weight: 500;
+}
+
+.prose h2 {
+  font-size: 1.25rem;
+}
+
+.prose ul,
+.prose ol {
+  margin-top: 1em;
+  padding-left: 1.2em;
+  list-style: revert;
+}
+
+.prose blockquote {
+  margin: 1em 0;
+  padding-left: var(--space-2);
+  border-left: 1px solid rgb(255 255 255 / .5);
+  font-style: italic;
+}
+
+.prose img {
+  margin-top: 1em;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.prose code {
+  font-family: var(--mono);
+  font-size: .85em;
+}
+
+.prose pre {
+  margin-top: 1em;
+  padding: var(--space-2);
+  overflow-x: auto;
+  border-radius: var(--radius);
+  background: rgb(0 0 0 / .25);
+}
+
+.post__back {
+  margin-top: var(--space-4);
+}

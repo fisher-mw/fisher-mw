@@ -1,0 +1,33 @@
+---
+layout: base.njk
+title: Life
+description: Photos and videos from Fisher Munson-Warnken's life outside work.
+styles: [life.css]
+permalink: /life/
+---
+<h1 class="visually-hidden">Life</h1>
+{#- Items come from site/_data/media.json, files from site/assets/media/. #}
+{%- if media.length %}
+<ul class="life">
+  {%- for item in media %}
+  <li>
+    <figure>
+      {%- if item.kind == "video" %}
+      <video class="frame" src="{{ item.src }}" controls playsinline preload="metadata"
+        {%- if item.poster %} poster="{{ item.poster }}"{% endif %}
+        {%- if item.width %} width="{{ item.width }}" height="{{ item.height }}"{% endif %}
+        aria-label="{{ item.alt }}"></video>
+      {%- else %}
+      <img class="frame" src="{{ item.src }}" alt="{{ item.alt }}" loading="{{ 'eager' if loop.first else 'lazy' }}"
+        {%- if item.width %} width="{{ item.width }}" height="{{ item.height }}"{% endif %}>
+      {%- endif %}
+      {%- if item.caption %}
+      <figcaption class="meta">{{ item.caption }}</figcaption>
+      {%- endif %}
+    </figure>
+  </li>
+  {%- endfor %}
+</ul>
+{%- else %}
+<p>Photos and videos from outside work. The first ones are on their way.</p>
+{%- endif %}

@@ -3,7 +3,7 @@ module.exports = {
     collect: {
       // Assuming your index.html is in the root directory. 
       // If it's in a folder like 'public' or 'dist', change this path.
-      staticDistDir: './', 
+      staticDistDir: './_site', 
     },
     upload: {
       // This temporarily hosts the HTML report so you can click a link in GitHub to view it

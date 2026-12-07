@@ -1,0 +1,86 @@
+---
+layout: base.njk
+sketch: true
+script: true
+styles: [form.css, recent.css]
+shelves:
+  - { key: books, label: Reading }
+  - { key: albums, label: Listening }
+---
+<h1 class="visually-hidden">Fisher Munson-Warnken</h1>
+
+<p>I work on identity: how a system knows who, or what, it is dealing with.</p>
+<p>
+  Right now that means <em>AI agents</em>. When software acts for a person, fraud and security teams
+  need a way to tell a sanctioned agent from an impersonator.<sup><a id="fnref1" href="#fn1" aria-label="Note 1">1</a></sup>
+  I'm also interested in <em>agentic commerce</em>, and in what it would take for people to trust agents
+  to buy things for them at scale.<sup><a id="fnref2" href="#fn2" aria-label="Note 2">2</a></sup>
+</p>
+<p>Away from the keyboard I read, listen to albums front to back, and write short notes about both.</p>
+
+<section class="block" aria-label="Facts">
+  <dl class="facts">
+    <dt>Currently</dt>
+    <dd>Software engineer at GeoComply, Vancouver</dd>
+    <dt>Studying</dt>
+    <dd>Computer science and statistics, UBC</dd>
+    <dt>Interests</dt>
+    <dd>Agent identity<br>Fraud and security<br>Agentic commerce</dd>
+  </dl>
+</section>
+
+{#- Hand-picked in site/_data/recent.json; the section hides itself while both lists are empty. #}
+{%- if recent.books.length or recent.albums.length %}
+<section class="block" aria-labelledby="recent-label">
+  <h2 class="visually-hidden" id="recent-label">Recently</h2>
+  {%- for shelf in shelves %}
+  {%- set items = recent[shelf.key] %}
+  {%- if items.length %}
+  <div class="shelf shelf--{{ shelf.key }}">
+    <h3 class="label">{{ shelf.label }}</h3>
+    <ul class="shelf__items">
+      {%- for item in items %}
+      {%- set href = item.note or item.link %}
+      <li class="shelf__item">
+        {%- if href %}<a href="{{ href }}"{% if not item.note %} target="_blank" rel="noopener noreferrer"{% endif %}>{% endif %}
+        {%- if item.cover %}<img class="shelf__cover frame" src="{{ item.cover }}" alt="" loading="lazy">{% else %}<span class="shelf__cover frame" aria-hidden="true"></span>{% endif %}
+        <span class="shelf__title">{{ item.title }}</span>
+        <span class="shelf__by meta">{{ item.by }}</span>
+        {%- if item.note %}<span class="shelf__by meta">My note</span>{% endif %}
+        {%- if href %}</a>{% endif %}
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+  {%- endif %}
+  {%- endfor %}
+</section>
+{%- endif %}
+
+<section class="block" aria-label="Notes">
+  <ol class="footnotes">
+    <li id="fn1">At GeoComply I built the GitOps pipeline that ships configuration for its geolocation
+      and anti-fraud SDK to 3,100 operators. <a href="#fnref1" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+    <li id="fn2">My explainable credit-risk model, eXAI, came from the same question: why should anyone
+      trust an automated decision? <a href="#fnref2" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+  </ol>
+</section>
+
+<section class="block" id="contact" aria-labelledby="contact-label">
+  <h2 class="label" id="contact-label">Write to me</h2>
+  <form class="contact" action="https://formspree.io/f/mjgejrlk" method="POST">
+    <label>Name
+      <input type="text" name="name" autocomplete="name" required>
+    </label>
+    <label>Email
+      <input type="email" name="email" autocomplete="email" required>
+    </label>
+    <label>Message
+      <textarea name="message" rows="4" required></textarea>
+    </label>
+    <!-- Formspree honeypot: bots fill it, people never see it. -->
+    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+    <button type="submit">Send message</button>
+    <p class="contact__status" role="status"></p>
+  </form>
+</section>

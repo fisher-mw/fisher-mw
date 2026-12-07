@@ -3,9 +3,9 @@ name: Lighthouse CI
 # Run this script every time you push to the main branch or open a pull request
 on:
   push:
-    branches: [ main ]
+    branches: [ reactBuild ]
   pull_request:
-    branches: [ main ]
+    branches: [ reactBuild ]
 
 jobs:
   lhci:
@@ -18,7 +18,10 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 18
+          node-version: 22
+
+      - name: Build site
+        run: npm ci && npm run build
 
       - name: Install Lighthouse CI
         run: npm install -g @lhci/cli

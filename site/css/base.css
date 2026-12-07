@@ -1,0 +1,283 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(to bottom, var(--sky-top), var(--sky-bottom)) fixed;
+  color: var(--text);
+  font-family: var(--serif);
+  font-size: var(--text-body);
+  line-height: 1.55;
+}
+
+/* Faint noise over the gradient to stop colour banding. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: .05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+img,
+svg,
+picture,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-color: rgb(255 255 255 / .4);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 150ms, color 150ms;
+}
+
+a:hover {
+  text-decoration-color: currentColor;
+}
+
+:focus-visible {
+  outline: 2px solid var(--highlight);
+  outline-offset: 3px;
+}
+
+h1,
+h2,
+h3 {
+  font: inherit;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+p + p {
+  margin-top: 1em;
+}
+
+em {
+  font-style: italic;
+}
+
+/* Mono: the engineering half. Labels, nav, dates. */
+.mono,
+.site-name,
+.site-nav,
+.facts dt,
+.meta,
+.label {
+  font-family: var(--mono);
+  font-size: var(--text-small);
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.meta,
+.label,
+.facts dt {
+  color: var(--muted);
+}
+
+/* Layout: name | content | aside | nav on desktop, stacked on phones. */
+.layout {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-3) var(--space-2);
+  padding: var(--space-3) clamp(1.25rem, 5vw, 2.5rem) var(--space-4);
+}
+
+.site-name {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.site-name[aria-current="page"],
+.site-nav a[aria-current="page"] {
+  color: var(--highlight);
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-1) var(--space-3);
+}
+
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-2);
+}
+
+.site-nav a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.site-nav a:hover,
+.site-name:hover {
+  color: var(--text);
+}
+
+.content {
+  grid-column: 1 / -1;
+  max-width: var(--column);
+}
+
+.aside {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .layout {
+    grid-template-columns: minmax(10rem, 1fr) minmax(0, var(--column)) minmax(10rem, 1fr) auto;
+    gap: var(--space-4);
+    padding-top: 28vh;
+    align-items: start;
+  }
+
+  .site-name { grid-column: 1; grid-row: 1; }
+  .content { grid-column: 2; grid-row: 1; }
+  .aside { grid-column: 3; grid-row: 1; display: block; }
+  .site-nav { grid-column: 4; grid-row: 1; }
+
+  .site-name,
+  .site-nav,
+  .aside {
+    position: sticky;
+    top: var(--space-3);
+  }
+
+  .site-nav {
+    justify-content: flex-start;
+  }
+
+  .site-nav .links {
+    flex-direction: column;
+  }
+}
+
+/* Section blocks inside the content column. */
+.block {
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--rule);
+}
+
+/* jrhu-style facts: label column + values. */
+.facts {
+  display: grid;
+  grid-template-columns: 8rem 1fr;
+  gap: var(--space-2) var(--space-2);
+}
+
+.facts dt {
+  padding-top: .2em;
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.footnotes {
+  padding-left: 1.2em;
+  list-style: decimal;
+  color: var(--muted);
+  font-size: .95rem;
+}
+
+.footnotes li + li {
+  margin-top: var(--space-1);
+}
+
+.footnotes a[aria-label] {
+  text-decoration: none;
+}
+
+sup {
+  line-height: 0;
+}
+
+sup a {
+  padding-inline: .1em;
+  text-decoration: none;
+}
+
+.frame {
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.colophon {
+  margin-top: var(--space-4);
+  color: var(--muted);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Home: the pencil sketch drawn in white on the sky, fixed behind the scrolling text. */
+body {
+  position: relative;
+}
+
+.sketch {
+  position: fixed; /* pinned to the viewport: the text scrolls over it */
+  top: 3vh;
+  left: 58%;
+  z-index: 0;
+  width: min(86vw, 640px);
+  transform: translateX(-50%) rotate(-3deg);
+  opacity: .38;
+  pointer-events: none;
+  user-select: none;
+}
+
+.sketch ~ .layout {
+  position: relative;
+  z-index: 1;
+}
+
+html {
+  overflow-x: clip; /* the sketch may reach past the viewport edge; never scroll sideways for it */
+}
+
+@media (max-width: 899px) {
+  .sketch {
+    left: 50%;
+  }
+}

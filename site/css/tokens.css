@@ -1,0 +1,26 @@
+/* Spec v2: one blue gradient, white text, one yellow highlight. */
+:root {
+  --sky-top: #0A2552;
+  --sky-bottom: #43628F;
+  --text: #FFFFFF;
+  --muted: rgb(255 255 255 / .8);
+  --rule: rgb(255 255 255 / .18);
+  --highlight: #F7E733;
+
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --text-body: 1.125rem;
+  --text-small: .8rem;
+
+  --space-1: .5rem;
+  --space-2: 1rem;
+  --space-3: 2rem;
+  --space-4: 3.5rem;
+
+  --column: 34rem;
+  --radius: 6px;
+  --shadow: 0 8px 24px rgb(0 0 0 / .25);
+
+  color-scheme: dark;
+}
