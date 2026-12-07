@@ -181,7 +181,8 @@ em {
   .site-nav,
   .aside {
     position: sticky;
-    top: var(--space-3);
+    top: 50vh;
+    transform: translateY(-50%);
   }
 
   .site-nav {

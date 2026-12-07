@@ -84,6 +84,24 @@
       document.querySelectorAll('.content :is(h1, h2, h3, p, li, dt, dd, figure, pre, blockquote, header, footer):not(:is(p, li, dd, figure, blockquote, header) *)')
         .forEach((el) => io.observe(el));
     }
+
+    // Aside: brighten the link and section crossing the middle of the
+    // viewport and fade the rest by how far away they are.
+    const links = [...document.querySelectorAll('.aside a')];
+    const targets = links.map((a) => document.getElementById(a.hash.slice(1)));
+    if (links.length && 'IntersectionObserver' in window) {
+      const setActive = (i) => links.forEach((a, j) => {
+        a.style.setProperty('--d', Math.abs(i - j));
+        targets[j]?.style.setProperty('--d', Math.abs(i - j));
+        if (i === j) a.setAttribute('aria-current', 'location');
+        else a.removeAttribute('aria-current');
+      });
+      setActive(0);
+      const spy = new IntersectionObserver((entries) => {
+        entries.filter((e) => e.isIntersecting).forEach((e) => setActive(targets.indexOf(e.target)));
+      }, { rootMargin: '-50% 0px -50% 0px' });
+      targets.forEach((t) => t && spy.observe(t));
+    }
   </script>
 </body>
 </html>

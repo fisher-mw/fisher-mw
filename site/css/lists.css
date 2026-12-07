@@ -53,6 +53,23 @@
   color: var(--highlight);
 }
 
-.downloads {
-  margin-top: var(--space-3);
+/* The script in base.njk sets --d (distance from the section in view) on each
+   aside link and its section; without JS nothing fades. */
+@media (min-width: 900px) {
+  .aside a,
+  .content > [id] {
+    opacity: max(.2, 1 - var(--d, 0) * .3);
+    filter: blur(calc(min(var(--d, 0), 3) * .6px));
+    transition: opacity .3s, filter .3s, color .3s;
+  }
+
+  .aside a[aria-current] {
+    color: var(--text);
+  }
+
+  .aside a:hover,
+  .aside a:focus-visible {
+    opacity: 1;
+    filter: none;
+  }
 }
